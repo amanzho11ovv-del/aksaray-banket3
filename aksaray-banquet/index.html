@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Aksaray — фотогалерея банкета. Воспоминания нашего особенного дня. 15 августа 2026.">
+    <meta name="theme-color" content="#3b2a1a">
+    <title>Aksaray — Банкет | 15 августа 2026</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" id="navLogo">
+                <span class="logo-ornament">✦</span>
+                <span class="logo-text">Aksaray</span>
+            </a>
+            <ul class="nav-links" id="navLinks" role="navigation" aria-label="Главное меню">
+                <li><a href="#hero" class="nav-link active" id="navLinkHome">Главная</a></li>
+                <li><a href="#gallery" class="nav-link" id="navLinkGallery">Галерея</a></li>
+                <li><a href="#footer" class="nav-link" id="navLinkAbout">О банкете</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ════════════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-texture"></div>
+            <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow" data-anim="fade-up" data-delay="0">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">Ресторан</span>
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1 class="hero-title" data-anim="fade-up" data-delay="100">Aksaray</h1>
+
+            <p class="hero-date" data-anim="fade-up" data-delay="200">15 августа 2026</p>
+
+            <div class="hero-divider" data-anim="fade-up" data-delay="300">
+                <span class="divider-dot"></span>
+                <span class="divider-line"></span>
+                <span class="divider-diamond">◆</span>
+                <span class="divider-line"></span>
+                <span class="divider-dot"></span>
+            </div>
+
+            <p class="hero-subtitle" data-anim="fade-up" data-delay="400">
+                Воспоминания нашего особенного дня
+            </p>
+
+            <a href="#gallery" class="hero-btn" id="heroBtn" data-anim="fade-up" data-delay="550">
+                <span>Смотреть галерею</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="hero-scroll-hint" id="heroScroll">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Прокрутите вниз</span>
+        </div>
+    </section>
+
+    <!-- ═══ ГАЛЕРЕЯ ══════════════════════════════════════════════════════════ -->
+    <section class="gallery-section" id="gallery">
+
+        <!-- Декоративный разделитель сверху -->
+        <div class="section-wave-top">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z" fill="#3b2a1a" />
+            </svg>
+        </div>
+
+        <div class="container">
+            <header class="section-header" data-anim="fade-up">
+                <span class="section-label">✦ Фотогалерея ✦</span>
+                <h2 class="section-title">Моменты вечера</h2>
+                <p class="section-desc">Каждый кадр хранит тепло и радость этого незабываемого вечера</p>
+            </header>
+
+            <!-- Тулбар -->
+            <div class="gallery-toolbar" data-anim="fade-up">
+                <div class="photo-counter">
+                    <span class="counter-number" id="photoCount">—</span>
+                    <span class="counter-label">фотографий</span>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="toolbar-btn" id="refreshBtn" title="Обновить галерею" aria-label="Обновить">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Обновить
+                    </button>
+                    <button class="toolbar-btn toolbar-btn-gold" id="downloadAllBtn" title="Скачать все фото"
+                        aria-label="Скачать все">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Скачать все
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка галереи -->
+            <div class="gallery-grid" id="galleryGrid" role="list" aria-label="Фотогалерея банкета"></div>
+
+            <!-- Состояния галереи -->
+            <div class="gallery-loader" id="galleryLoader">
+                <div class="loader-ring"></div>
+                <p class="loader-text">Загрузка фотографий…</p>
+            </div>
+
+            <div class="gallery-empty" id="galleryEmpty" style="display:none;">
+                <div class="empty-icon">📷</div>
+                <h3>Фотографии ещё не добавлены</h3>
+                <p>Добавьте фото в папку <code>/images</code> и нажмите «Обновить»</p>
+            </div>
+
+            <div class="gallery-end" id="galleryEnd" style="display:none;">
+                <span class="end-ornament">✦</span>
+                <span>Все фотографии загружены</span>
+                <span class="end-ornament">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ LIGHTBOX  ══════════════════════════════════════════════════════════ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото"
+        style="display:none;">
+        <div class="lb-backdrop" id="lbBackdrop"></div>
+
+        <div class="lb-container">
+            <!-- Закрыть -->
+            <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть (Esc)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+
+            <!-- Навигация -->
+            <button class="lb-btn lb-arrow lb-prev" id="lbPrev" aria-label="Предыдущее фото">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+            </button>
+
+            <button class="lb-btn lb-arrow lb-next" id="lbNext" aria-label="Следующее фото">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6" />
+                </svg>
+            </button>
+
+            <!-- Изображение -->
+            <div class="lb-img-wrapper" id="lbImgWrapper">
+                <div class="lb-skeleton" id="lbSkeleton"></div>
+                <img class="lb-image" id="lbImage" src="" alt="Фото банкета" draggable="false">
+            </div>
+
+            <!-- Панель -->
+            <div class="lb-panel">
+                <span class="lb-counter">
+                    <span id="lbCurrent">1</span>
+                    <span class="lb-sep">/</span>
+                    <span id="lbTotal">1</span>
+                </span>
+                <a class="lb-btn lb-download" id="lbDownload" download aria-label="Скачать фото">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Скачать
+                </a>
+            </div>
+
+            <!-- Прогресс-бар (для touch навигации) -->
+            <div class="lb-progress" id="lbProgress"></div>
+        </div>
+    </div>
+
+    <!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+    <footer class="footer" id="footer">
+        <div class="footer-decor">
+            <div class="footer-decor-line"></div>
+            <span class="footer-decor-diamond">◆</span>
+            <div class="footer-decor-line"></div>
+        </div>
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-brand">Aksaray</p>
+                <p class="footer-tagline">Ресторан Aksaray — место, где рождаются воспоминания</p>
+                <p class="footer-event">Банкет · 15 августа 2026</p>
+                <p class="footer-copy">© 2026 Aksaray. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
